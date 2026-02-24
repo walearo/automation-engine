@@ -12,7 +12,8 @@ from pathlib import Path
 
 from libs.config.settings import settings
 from libs.logging.logger import get_logger
-from processor import process_file
+from queue import document_queue
+from jobs import process_document_job
 
 logger = get_logger("ingestion-worker")
 
@@ -26,7 +27,13 @@ def run():
     while True:
         for file_path in watch_path.glob("*"):
             if file_path.is_file():
-                process_file(file_path)
+                document_queue.enqueue(
+                    process_document_job,
+                    str(file_path),
+                    retry=3,
+                    job_timeout=300
+                )
+                logger.info(f"Job enqueued: {file_path.name}")
 
         time.sleep(settings.POLL_INTERVAL)
 
