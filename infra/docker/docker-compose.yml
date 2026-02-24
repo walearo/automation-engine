@@ -24,3 +24,11 @@ services:
 
 volumes:
   postgres_data:
+
+ingestion-worker:
+  build:
+    context: ../../apps/ingestion_worker
+  command: python worker.py
+  depends_on:
+    - redis
+    - postgres 
