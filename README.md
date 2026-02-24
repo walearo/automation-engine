@@ -47,3 +47,23 @@ export DB_URL=postgresql://admin:admin@localhost:5432/automation
 Start worker:
 
 python apps/ingestion_worker/main.py
+
+## Running Infrastructure
+
+Start database and cache:
+
+docker compose -f infra/docker/docker-compose.yml up -d
+
+Verify services:
+
+docker ps
+
+## Configure Environment
+
+cp .env.example .env
+export $(cat .env | xargs)
+
+## Start Worker
+
+pip install -r apps/ingestion_worker/requirements.txt
+python apps/ingestion_worker/main.py
