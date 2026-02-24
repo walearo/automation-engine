@@ -1,3 +1,5 @@
 pdfplumber
 psycopg2-binary
 pydantic
+rq
+redis
