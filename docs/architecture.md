@@ -27,3 +27,19 @@ An event-driven automation platform that:
 - Observable workflows
 - Configurable runtime behaviour
 - Horizontal scalability
+
+## Event-Driven Processing Model
+
+The platform uses a Redis-backed queue to decouple ingestion from processing.
+
+Flow:
+
+Watcher → Enqueue Job → Redis → Worker Pool → Database
+
+Benefits:
+
+- Non-blocking ingestion
+- Horizontal scalability
+- Retry-safe execution
+- Failure isolation
+- Deterministic throughput scaling
