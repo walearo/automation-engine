@@ -33,3 +33,17 @@ docs/ → Architecture & design material
 
 Designed to remove manual administrative handling of documents and replace it
 with deterministic, observable automation.
+
+## Running the Ingestion Worker
+
+Install dependencies:
+
+pip install -r apps/ingestion_worker/requirements.txt
+
+Set environment variables:
+
+export DB_URL=postgresql://admin:admin@localhost:5432/automation
+
+Start worker:
+
+python apps/ingestion_worker/main.py
